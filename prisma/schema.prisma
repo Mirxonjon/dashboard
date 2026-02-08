@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model Service {
+  id        Int      @id @default(autoincrement())
+  name      String
+  rmoName   String?
+  rmoId     Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  groups    Group[]
+}
+
+model Group {
+  id        Int      @id @default(autoincrement())
+  name      String
+  rmoName   String?
+  rmoId     Int?
+  serviceId Int
+  service   Service  @relation(fields: [serviceId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
